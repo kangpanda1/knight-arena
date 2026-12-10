@@ -31,6 +31,7 @@ var center_tween: Tween
 var over_root: Control
 var over_stats: Label
 var touch_ctrl: Control = null
+var restarting: bool = false
 var sfx_players: Array = []
 var sfx_swing: AudioStreamWAV
 var sfx_hit: AudioStreamWAV
@@ -180,6 +181,9 @@ func _on_player_died() -> void:
 
 
 func _restart() -> void:
+	if restarting:
+		return
+	restarting = true
 	get_tree().reload_current_scene()
 
 
