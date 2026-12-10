@@ -30,6 +30,7 @@ var center_label: Label
 var center_tween: Tween
 var over_root: Control
 var over_stats: Label
+var touch_ctrl: Control = null
 var sfx_players: Array = []
 var sfx_swing: AudioStreamWAV
 var sfx_hit: AudioStreamWAV
@@ -66,6 +67,8 @@ func _update_camera(delta: float) -> void:
 		cam_yaw += 2.4 * delta
 	if Input.is_key_pressed(KEY_E):
 		cam_yaw -= 2.4 * delta
+	if touch_ctrl != null and touch_ctrl.cam_rot != 0.0:
+		cam_yaw += 2.4 * delta * touch_ctrl.cam_rot
 	var target: Vector3 = player.global_position + Vector3(0.0, 1.3, 0.0)
 	var desired: Vector3 = target + Vector3(sin(cam_yaw) * 7.5, 4.3, cos(cam_yaw) * 7.5)
 	if cam_shake > 0.0:
@@ -389,7 +392,14 @@ func _build_hud() -> void:
 	center_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	center_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	canvas.add_child(center_label)
-	var hint := _make_label("WASD gerak | Q/E putar kamera | klik/spasi serang", 18, Color(0.75, 0.8, 0.9))
+	var touch_script := preload("res://touch_controls.gd")
+	touch_ctrl = touch_script.new()
+	touch_ctrl.main = self
+	canvas.add_child(touch_ctrl)
+	var hint_text := "WASD gerak | Q/E putar kamera | klik/spasi serang"
+	if touch_ctrl.visible:
+		hint_text = "kiri: joystick | kanan: SERANG & putar kamera"
+	var hint := _make_label(hint_text, 18, Color(0.75, 0.8, 0.9))
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 20)
 	hint.offset_bottom = -14
 	canvas.add_child(hint)

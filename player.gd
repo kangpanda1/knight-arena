@@ -22,6 +22,7 @@ var swing_hit_done: bool = false
 var was_attack: bool = false
 var walk_phase: float = 0.0
 var invuln_t: float = 0.0
+var touch_ctrl: Control = null
 
 var body_root: Node3D
 var sword_pivot: Node3D
@@ -138,7 +139,8 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 	invuln_t = maxf(invuln_t - delta, 0.0)
-	var attack_now: bool = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_key_pressed(KEY_SPACE)
+	var touch_atk: bool = touch_ctrl != null and touch_ctrl.attack_held
+	var attack_now: bool = touch_atk or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_key_pressed(KEY_SPACE)
 	if attack_now and not was_attack and swing_t < 0.0:
 		swing_t = 0.0
 		swing_hit_done = false
@@ -157,6 +159,9 @@ func _physics_process(delta: float) -> void:
 			sword_pivot.rotation = Vector3(-0.45, 0.0, 0.0)
 	var in_x := int(Input.is_key_pressed(KEY_D)) - int(Input.is_key_pressed(KEY_A))
 	var in_y := int(Input.is_key_pressed(KEY_W)) - int(Input.is_key_pressed(KEY_S))
+	if touch_ctrl != null and touch_ctrl.move_vec.length() > 0.08:
+		in_x = touch_ctrl.move_vec.x
+		in_y = -touch_ctrl.move_vec.y
 	var fwd := Vector3(-sin(main.cam_yaw), 0.0, -cos(main.cam_yaw))
 	var right := Vector3(cos(main.cam_yaw), 0.0, -sin(main.cam_yaw))
 	var wish := fwd * float(in_y) + right * float(in_x)
