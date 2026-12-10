@@ -157,8 +157,8 @@ func _physics_process(delta: float) -> void:
 		if swing_t >= SWING_DURATION:
 			swing_t = -1.0
 			sword_pivot.rotation = Vector3(-0.45, 0.0, 0.0)
-	var in_x := int(Input.is_key_pressed(KEY_D)) - int(Input.is_key_pressed(KEY_A))
-	var in_y := int(Input.is_key_pressed(KEY_W)) - int(Input.is_key_pressed(KEY_S))
+	var in_x := float(int(Input.is_key_pressed(KEY_D)) - int(Input.is_key_pressed(KEY_A)))
+	var in_y := float(int(Input.is_key_pressed(KEY_W)) - int(Input.is_key_pressed(KEY_S)))
 	if touch_ctrl != null and touch_ctrl.move_vec.length() > 0.08:
 		in_x = touch_ctrl.move_vec.x
 		in_y = -touch_ctrl.move_vec.y
