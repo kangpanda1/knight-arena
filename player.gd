@@ -132,6 +132,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if touch_ctrl == null and main.touch_ctrl != null:
+		touch_ctrl = main.touch_ctrl
 	if main.game_over:
 		velocity.x = move_toward(velocity.x, 0.0, ACCEL * delta)
 		velocity.z = move_toward(velocity.z, 0.0, ACCEL * delta)
