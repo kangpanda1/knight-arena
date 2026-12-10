@@ -1,0 +1,12 @@
+ea4bc82a6ad023ab7ee23ee620429895
+::res://::1796912786
+enemy.gd::GDScript::-1::1796875971::0::1::::<>CharacterBody3D<>::
+export_presets.cfg::TextFile::-1::1796876016::0::1::::<><>::
+main.gd::GDScript::-1::1796900342::0::1::::<>Node3D<>::
+main.tscn::PackedScene::-1::1796875908::0::1::::<><>::res://main.gd
+player.gd::GDScript::-1::1796899669::0::1::::<>CharacterBody3D<>::
+touch_controls.gd::GDScript::-1::1796912786::0::1::::<>Control<>::
+::res://build/::1796912853
+index.apple-touch-icon.png::CompressedTexture2D::6777032027008565362::1796900365::1796912853::1::::<><>::
+index.icon.png::CompressedTexture2D::765178439826175559::1796900365::1796912853::1::::<><>::
+index.png::CompressedTexture2D::6177737399116716071::1796900365::1796912853::1::::<><>::
